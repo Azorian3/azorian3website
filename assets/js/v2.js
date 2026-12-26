@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var FORM_EMAIL='contact@azorian3.com';
+var FORM_EMAIL='communications@azorian3.com';
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 
@@ -90,7 +90,7 @@ $$('form[data-form]').forEach(function(f){f.addEventListener('submit',function(e
   var req=$('input[required]:not([type=email])',f);if(req&&!req.value&&req.type!=='checkbox'){toast('Please fill in the required fields.');req.focus();return}
   var fd=new FormData(f);fd.append('_subject',f.getAttribute('data-form')==='contact'?'Website contact: azorian3.com':'Newsletter signup: azorian3.com');fd.append('_captcha','false');fd.append('_template','table');
   var btn=$('button[type=submit]',f);btn.disabled=true;
-  fetch('https://formsubmit.co/ajax/'+FORM_EMAIL,{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(function(r){return r.json()}).then(function(){f.reset();toast('Thanks. We reply within two business days.')}).catch(function(){toast('Could not send. Email us directly.')}).finally(function(){btn.disabled=false});
+  fetch('https://formsubmit.co/ajax/'+FORM_EMAIL,{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(function(r){return r.json()}).then(function(d){if(String(d.success)!=='true')throw new Error(d.message);f.reset();toast('Thanks. We reply within two business days.')}).catch(function(){toast('Could not send. Email us directly.')}).finally(function(){btn.disabled=false});
 })});
 
 })();

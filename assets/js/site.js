@@ -1,5 +1,5 @@
 (function () {
-  var FORM_EMAIL = 'contact@azorian3.com'; /* where contact and newsletter submissions are emailed (FormSubmit) */
+  var FORM_EMAIL = 'communications@azorian3.com'; /* where contact and newsletter submissions are emailed (FormSubmit) */
 
   var burger = document.querySelector('.burger');
   var nav = document.querySelector('.nav');
@@ -66,7 +66,7 @@
       btn.disabled = true;
       fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
         .then(function (r) { return r.json(); })
-        .then(function () { form.reset(); toast(form.getAttribute('data-form') === 'contact' ? 'Thanks. We reply within two business days.' : 'You are on the list.'); })
+        .then(function (d) { if (String(d.success) !== 'true') throw new Error(d.message); form.reset(); toast(form.getAttribute('data-form') === 'contact' ? 'Thanks. We reply within two business days.' : 'You are on the list.'); })
         .catch(function () { toast('Something went wrong. Email us directly at ' + FORM_EMAIL + '.'); })
         .then(function () { btn.disabled = false; });
     });

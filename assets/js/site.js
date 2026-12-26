@@ -1,5 +1,5 @@
 (function () {
-  var FORM_EMAIL = 'contact@azorian3.com'; /* where contact and newsletter submissions are emailed (FormSubmit) */
+  var FORM_EMAIL = 'communications@azorian3.com'; /* where contact and newsletter submissions are emailed (FormSubmit) */
 
   var burger = document.querySelector('.burger');
   var nav = document.querySelector('.nav');

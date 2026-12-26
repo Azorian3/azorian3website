@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var FORM_EMAIL='contact@azorian3.com';
+var FORM_EMAIL='communications@azorian3.com';
 var $=function(s,c){return (c||document).querySelector(s)};
 var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 

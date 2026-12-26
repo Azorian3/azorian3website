@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signed out | Azorian3</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../assets/signout/stone.webp">
+<style>
+:root{--ink:#f3ede4;--mute:#e4dccf;--cy:#5fd6ee;--line:rgba(243,237,228,.28);
+/* scene keeps the photo's 2160x1606 shape, sized so the opening is centred and the photo always fills the screen */
+--w:max(100vw,177.5vh);--h:calc(var(--w)*.7435)}
+@supports (height:100svh){:root{--w:max(100vw,177.5svh)}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:#2a2420;line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.sky{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#34538a 0%,#4f74ab 50%,#7396c6 100%)}
+.clouds{position:absolute;top:0;left:0;height:100%;background:url(../assets/signout/clouds.webp) 0 0/auto 100% repeat-x;will-change:transform}
+.clouds.far{width:840vh;height:140%;top:-20%;opacity:.5;animation:drift-far 150s linear infinite}
+.clouds.near{width:600vh;animation:drift-near 70s linear infinite}
+@keyframes drift-near{to{transform:translate3d(-200vh,0,0)}}
+@keyframes drift-far{to{transform:translate3d(-280vh,0,0)}}
+.stone{position:fixed;left:50%;top:50%;width:var(--w);height:var(--h);transform:translate(-50%,-61.5%);background:url(../assets/signout/stone.webp) center/100% 100% no-repeat}
+.shade{position:fixed;inset:0;background:radial-gradient(circle at 50% 50%,rgba(22,30,52,.34) 0,rgba(26,28,38,.3) 32%,rgba(30,25,22,.72) 78%)}
+.top{position:fixed;inset:0 0 auto;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,56px);font-size:13px;color:var(--mute);z-index:2}
+.top a:hover,.foot a:hover{color:var(--cy)}
+.logo{display:flex;align-items:center;gap:12px;letter-spacing:.32em;font-size:15px;color:var(--ink)}
+.logo svg{width:42px;height:42px}.logo i{font-style:normal;color:var(--cy)}
+main{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:90px 24px 70px;z-index:1}
+.mark{width:clamp(96px,17vh,150px);height:auto;filter:drop-shadow(0 2px 14px rgba(15,22,40,.45))}
+.spin{transform-box:view-box;transform-origin:center;animation:spin 28s linear infinite}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;font-weight:500;letter-spacing:-.02em;margin-top:22px;text-shadow:0 2px 22px rgba(15,22,40,.6)}
+p.sub{font-size:16px;color:var(--mute);margin:16px auto 32px;max-width:420px;text-shadow:0 1px 14px rgba(15,22,40,.7)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;font-size:13.5px;font-weight:600;border:1px solid var(--line);transition:.2s}
+.btn.solid{background:#fff;color:#221d19;border-color:#fff}.btn.solid:hover{background:var(--cy);border-color:var(--cy)}
+.btn.ghost{background:rgba(26,34,56,.42);backdrop-filter:blur(6px)}.btn.ghost:hover{border-color:var(--cy);color:var(--cy)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.arr{font-size:10px}
+.foot{position:fixed;inset:auto 0 0;padding:20px clamp(20px,4vw,56px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);z-index:2}
+.foot{pointer-events:none}
+@media (max-height:560px){main{place-items:start center;overflow-y:auto;padding:64px 24px 56px}.mark{width:64px}h1{margin-top:8px;font-size:30px}p.sub{margin:8px auto 16px}.btn{padding:11px 20px}}
+.rise{animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:600px){.top>span{display:none}.foot{justify-content:center;text-align:center}}
+@media (prefers-reduced-motion:reduce){.clouds,.spin,.pulse,.rise{animation:none}}
+</style></head>
+<body>
+<div class="sky" aria-hidden="true"><div class="clouds far"></div><div class="clouds near"></div></div>
+<div class="stone" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+<header class="top"><a class="logo" href="https://azorian3.com/"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ea"/><stop offset=".5" stop-color="#4fd8f7"/><stop offset="1" stop-color="#8fb0ea"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="rgba(20,24,34,.55)" stroke="rgba(160,180,220,.45)" stroke-width=".8"/><g class="spin"><path d="M31.2 10.0A22 22 0 0 1 53.5 27.4" fill="none" stroke="url(#lg)" stroke-width="4.2" stroke-linecap="round"/><path d="M51.4 42.3A22 22 0 0 1 25.2 52.9" fill="none" stroke="url(#lg)" stroke-width="4.2" stroke-linecap="round"/><path d="M13.3 43.7A22 22 0 0 1 17.3 15.7" fill="none" stroke="url(#lg)" stroke-width="4.2" stroke-linecap="round"/><circle cx="24.1" cy="11.5" r="1.7" fill="#fff"/><circle cx="53.8" cy="35.1" r="1.7" fill="#fff"/><circle cx="18.2" cy="49.1" r="1.7" fill="#fff"/></g><path d="M32 23.450000000000003L41 38.48H23z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="32" cy="33.8" r="1.4" fill="#4fd8f7" class="pulse"/></svg><span>AZORIAN<i>3</i></span></a><span>Need help? <a href="mailto:support@azorian3.com">support@azorian3.com</a></span></header>
+<main><div class="rise">
+<svg class="mark" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb0ea"/><stop offset=".5" stop-color="#4fd8f7"/><stop offset="1" stop-color="#8fb0ea"/></linearGradient></defs><g class="spin"><path d="M146.5 50.1A100 100 0 0 1 247.8 129.2" fill="none" stroke="url(#lg2)" stroke-width="17" stroke-linecap="round"/><path d="M238.3 196.9A100 100 0 0 1 119.1 245.1" fill="none" stroke="url(#lg2)" stroke-width="17" stroke-linecap="round"/><path d="M65.2 203.0A100 100 0 0 1 83.1 75.7" fill="none" stroke="url(#lg2)" stroke-width="17" stroke-linecap="round"/><circle cx="114.2" cy="56.6" r="7" fill="#fff"/><circle cx="249.0" cy="163.9" r="7" fill="#fff"/><circle cx="87.1" cy="227.7" r="7" fill="#fff"/></g><path d="M150 115.80000000000001L186 175.92H114z" fill="none" stroke="#fff" stroke-width="7.1" stroke-linejoin="round"/><circle cx="150" cy="157.2" r="5.6" fill="#4fd8f7" class="pulse"/></svg>
+<h1>Session closed.</h1>
+<p class="sub">You have been signed out of Azorian3.</p>
+<!-- Set the two links below: where "Sign back in" goes, and the main site. -->
+<div class="btns"><a class="btn solid" id="signin" href="https://azorian3.ai/">Sign back in <span class="arr">&#9662;</span></a><a class="btn ghost" href="https://azorian3.com/">Go to azorian3.com</a></div>
+</div></main>
+<footer class="foot"><span>&copy; <span id="yr">2026</span> Azorian3. Complexity into clarity.</span></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body></html>
